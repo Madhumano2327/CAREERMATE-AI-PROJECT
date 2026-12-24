@@ -1,0 +1,271 @@
+
+{% extends "base.html" %}
+{% block title %}Job Match Predictor{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <p class="eyebrow">AI CAREER INTELLIGENCE</p>
+    <h1>Job Match Predictor</h1>
+    <p>Discover how well your skills match your dream job and identify the skills you need to improve.</p>
+</div>
+
+<div class="panel">
+    <div class="section-heading">
+        <h2>Check Your Job Compatibility</h2>
+        <p>Enter your current skills and the skills required for your target job.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('jobs') }}">
+        <div class="form-group">
+            <label for="skills">Your Current Skills</label>
+            <textarea
+                id="skills"
+                name="skills"
+                rows="5"
+                placeholder="Example: Java, Python, HTML, CSS, JavaScript, SQL"
+                required
+            ></textarea>
+            <small>Separate each skill using commas.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="job">Required Job Skills</label>
+            <textarea
+                id="job"
+                name="job"
+                rows="5"
+                placeholder="Example: Java, SQL, Spring Boot, HTML, JavaScript"
+                required
+            ></textarea>
+            <small>Enter the skills mentioned in your target job description.</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Analyze My Job Match
+        </button>
+    </form>
+</div>
+
+{% if result %}
+<div class="panel">
+    <div class="section-heading">
+        <p class="eyebrow">YOUR ANALYSIS</p>
+        <h2>Job Match Results</h2>
+    </div>
+
+    <div class="match-score">
+        <div class="score-circle">
+            <span>{{ result.score }}%</span>
+            <small>Match Score</small>
+        </div>
+
+        <div class="score-description">
+            {% if result.score >= 80 %}
+                <h3>Excellent Match!</h3>
+                <p>Your skills are closely aligned with this job. Keep improving and start applying!</p>
+            {% elif result.score >= 50 %}
+                <h3>Good Progress!</h3>
+                <p>You have a good foundation. Learn the missing skills to improve your chances.</p>
+            {% else %}
+                <h3>Improvement Needed</h3>
+                <p>Focus on learning the missing skills to become more suitable for this job.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" style="width: {{ result.score }}%;"></div>
+    </div>
+
+    <div class="result-grid">
+        <div class="result-card">
+            <h3>Matched Skills</h3>
+            <p class="result-number">{{ result.matched|length }}</p>
+
+            {% if result.matched %}
+                <div class="skill-list">
+                    {% for skill in result.matched %}
+                        <span class="skill-tag matched-tag">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No matching skills found yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="result-card">
+            <h3>Missing Skills</h3>
+            <p class="result-number">{{ result.missing|length }}</p>
+
+            {% if result.missing %}
+                <div class="skill-list">
+                    {% for skill in result.missing %}
+                        <span class="skill-tag missing-tag">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>Great! No missing skills found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if result.missing %}
+    <div class="improvement-box">
+        <h3>Your Next Learning Goals</h3>
+        <p>Focus on these skills to improve your job compatibility:</p>
+        <ul>
+            {% for skill in result.missing %}
+                <li>Learn and practice {{ skill }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <p class="result-note">
+        Note: This percentage is calculated by comparing the skills you entered.
+        It is not an official hiring or recruitment prediction.
+    </p>
+</div>
+{% endif %}
+
+<style>
+.match-score {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.score-circle {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    border: 8px solid #8b5cf6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.score-circle span {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.score-circle small {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.score-description h3 {
+    margin-bottom: 8px;
+}
+
+.score-description p {
+    opacity: 0.75;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: rgba(128, 128, 128, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0 30px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #a855f7);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.result-card {
+    padding: 22px;
+    border: 1px solid rgba(128, 128, 128, 0.2);
+    border-radius: 14px;
+    min-width: 0;
+}
+
+.result-card h3 {
+    margin-bottom: 10px;
+}
+
+.result-number {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 8px 0 15px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.skill-tag {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    display: inline-block;
+}
+
+.matched-tag {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+}
+
+.missing-tag {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+.improvement-box {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 14px;
+    background: rgba(139, 92, 246, 0.09);
+}
+
+.improvement-box h3 {
+    margin-bottom: 10px;
+}
+
+.improvement-box ul {
+    padding-left: 22px;
+    margin-top: 12px;
+}
+
+.improvement-box li {
+    margin-bottom: 8px;
+}
+
+.result-note {
+    margin-top: 22px;
+    font-size: 13px;
+    opacity: 0.65;
+}
+
+@media (max-width: 600px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .match-score {
+        gap: 15px;
+    }
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | CareerMate AI{% endblock %}
+
+{% block public_content %}
+
+<div class="auth-page">
+
+    <form class="auth-card" method="POST">
+
+        <a class="brand" href="/">
+            CareerMate<span>AI.</span>
+        </a>
+
+        <h1>Welcome back!</h1>
+
+        <p>Login to continue your career journey.</p>
+
+        <label>Email address</label>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+        >
+
+        <label>Password</label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            required
+        >
+
+        <div style="text-align: right; margin: 8px 0 18px;">
+            <a
+                href="{{ url_for('forgot_password') }}"
+                style="color: #8b5cf6; text-decoration: none; font-size: 14px; font-weight: 600;"
+            >
+                Forgot Password?
+            </a>
+        </div>
+
+        <button class="btn full" type="submit">
+            Login →
+        </button>
+
+        <p class="auth-bottom">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Register</a>
+        </p>
+
+    </form>
+
+</div>
+
+{% endblock %}

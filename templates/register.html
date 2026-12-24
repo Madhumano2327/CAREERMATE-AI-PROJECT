@@ -1,0 +1,141 @@
+
+{% extends "base.html" %}
+{% block title %}Register | CareerMate AI{% endblock %}
+
+{% block public_content %}
+<div class="auth-page">
+    <form class="auth-card" method="POST">
+        <a class="brand" href="/">CareerMate<span>AI.</span></a>
+
+        <h1>Create account</h1>
+        <p>Join CareerMate AI and start growing.</p>
+
+        <label>Full name</label>
+        <input type="text" name="name" placeholder="Your name" required>
+
+        <label>Email address</label>
+        <input type="email" name="email" placeholder="you@example.com" required>
+
+        <label>Password</label>
+        <input type="password" name="password" minlength="8"
+               placeholder="Minimum 8 characters" required>
+
+        <label>Confirm password</label>
+        <input type="password" name="confirm_password" minlength="8"
+               placeholder="Re-enter password" required>
+
+        <label>Account type</label>
+        <select name="role" id="accountRole" required>
+            <option value="">Select account type</option>
+            <option value="student">Student</option>
+            <option value="alumni">Alumni</option>
+        </select>
+
+        <!-- ALUMNI DETAILS -->
+        <div id="alumniFields" style="display:none;">
+
+            <div class="alumni-heading">
+                <h3>Professional Information</h3>
+                <p>Tell students about your professional background.</p>
+            </div>
+
+            <label>Professional Domain</label>
+            <select name="domain" id="domain">
+                <option value="">Select your domain</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="Machine Learning">Machine Learning</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Software Development">Software Development</option>
+                <option value="Cloud Computing">Cloud Computing</option>
+                <option value="Cyber Security">Cyber Security</option>
+                <option value="Mobile App Development">Mobile App Development</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Current Company</label>
+            <input type="text" name="company" id="company"
+                   placeholder="e.g. TCS, Infosys, Google">
+
+            <label>Current Job Role / Designation</label>
+            <input type="text" name="designation" id="designation"
+                   placeholder="e.g. Software Engineer">
+
+            <label>Years of Experience</label>
+            <select name="experience" id="experience">
+                <option value="">Select experience</option>
+                <option value="Less than 1 year">Less than 1 year</option>
+                <option value="1-2 years">1-2 years</option>
+                <option value="3-5 years">3-5 years</option>
+                <option value="6-10 years">6-10 years</option>
+                <option value="10+ years">10+ years</option>
+            </select>
+
+            <label>LinkedIn Profile URL</label>
+            <input type="url" name="linkedin" id="linkedin"
+                   placeholder="https://linkedin.com/in/your-profile">
+
+        </div>
+
+        <button class="btn full" type="submit">Create Account →</button>
+
+        <p class="auth-bottom">
+            Already registered?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+    </form>
+</div>
+
+<style>
+.alumni-heading {
+    margin-top: 22px;
+    margin-bottom: 15px;
+    padding: 14px;
+    background: rgba(120, 100, 255, 0.08);
+    border-radius: 10px;
+}
+
+.alumni-heading h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+}
+
+.alumni-heading p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+#alumniFields input,
+#alumniFields select {
+    margin-bottom: 15px;
+}
+</style>
+
+<script>
+const roleSelect = document.getElementById("accountRole");
+const alumniFields = document.getElementById("alumniFields");
+
+const alumniInputs = [
+    document.getElementById("domain"),
+    document.getElementById("company"),
+    document.getElementById("designation"),
+    document.getElementById("experience"),
+    document.getElementById("linkedin")
+];
+
+function updateRegistrationFields() {
+    const isAlumni = roleSelect.value === "alumni";
+
+    alumniFields.style.display = isAlumni ? "block" : "none";
+
+    alumniInputs.forEach(input => {
+        input.required = isAlumni;
+        input.disabled = !isAlumni;
+    });
+}
+
+roleSelect.addEventListener("change", updateRegistrationFields);
+updateRegistrationFields();
+</script>
+{% endblock %}

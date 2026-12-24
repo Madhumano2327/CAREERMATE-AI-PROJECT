@@ -1,0 +1,508 @@
+
+{% extends "base.html" %}
+
+{% block title %}Alumni Connect | CareerMate AI{% endblock %}
+
+{% block content %}
+
+<style>
+.alumni-wrapper {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.alumni-hero {
+    padding: 32px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #17152d, #38265f);
+    color: white;
+    margin-bottom: 30px;
+}
+
+.alumni-hero h1 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.alumni-hero p {
+    color: #d2cbed;
+    margin: 0;
+}
+
+.section-heading {
+    margin: 30px 0 18px;
+    font-size: 23px;
+}
+
+.alumni-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.alumni-card,
+.request-card {
+    padding: 23px;
+    border: 1px solid rgba(130,110,200,.25);
+    border-radius: 17px;
+    background: var(--card-bg, #171725);
+}
+
+.alumni-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,#7655d9,#a37bff);
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.alumni-card h3,
+.request-card h3 {
+    margin-bottom: 7px;
+}
+
+.alumni-email {
+    color: #999;
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.mentor-detail {
+    margin-top: 17px;
+    display: grid;
+    gap: 12px;
+}
+
+.detail-item {
+    padding: 11px;
+    background: rgba(130,110,200,.08);
+    border-radius: 9px;
+}
+
+.detail-item small {
+    display: block;
+    color: #999;
+    margin-bottom: 4px;
+}
+
+.detail-item strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.linkedin-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: #8faaff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.mentor-form {
+    margin-top: 18px;
+}
+
+.mentor-form textarea {
+    width: 100%;
+    min-height: 95px;
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #555;
+    background: transparent;
+    color: inherit;
+    resize: vertical;
+    margin-bottom: 12px;
+}
+
+.alumni-btn {
+    display: inline-block;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 9px;
+    background: #7956df;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.alumni-btn:hover {
+    background: #6240c5;
+}
+
+.alumni-btn.reject {
+    background: #a33d50;
+}
+
+.alumni-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+    background: #353545;
+    color: white;
+}
+
+.status.pending {
+    background: #69521e;
+    color: #ffe49b;
+}
+
+.status.accepted {
+    background: #174e35;
+    color: #a6f2c5;
+}
+
+.status.rejected {
+    background: #632d39;
+    color: #ffb7c4;
+}
+
+.request-card {
+    margin-bottom: 16px;
+}
+
+.request-message {
+    padding: 14px;
+    background: rgba(130,110,200,.08);
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.request-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.empty-state {
+    padding: 30px;
+    text-align: center;
+    border: 1px dashed #777;
+    border-radius: 14px;
+    color: #999;
+}
+
+.empty-state h3 {
+    color: inherit;
+}
+
+.request-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+@media(max-width:600px) {
+    .alumni-hero {
+        padding: 22px;
+    }
+
+    .alumni-hero h1 {
+        font-size: 24px;
+    }
+}
+</style>
+
+
+<div class="alumni-wrapper">
+
+    <!-- HERO SECTION -->
+
+    <div class="alumni-hero">
+        <p class="eyebrow">CAREER GROWTH COMMUNITY</p>
+
+        {% if role == "student" %}
+
+            <h1>Alumni Mentorship Connect</h1>
+            <p>Connect with experienced professionals and get career guidance.</p>
+
+        {% else %}
+
+            <h1>Welcome, Mentor!</h1>
+            <p>Share your professional experience and guide the next generation.</p>
+
+        {% endif %}
+    </div>
+
+
+    <!-- STUDENT VIEW -->
+
+    {% if role == "student" %}
+
+        <h2 class="section-heading">Discover Professional Mentors</h2>
+
+        {% if alumni_list %}
+
+            <div class="alumni-grid">
+
+                {% for mentor in alumni_list %}
+
+                    <div class="alumni-card">
+
+                        <div class="alumni-avatar">
+                            {{ mentor.name[0]|upper }}
+                        </div>
+
+                        <h3>{{ mentor.name }}</h3>
+
+                        <p class="alumni-email">
+                            {{ mentor.email }}
+                        </p>
+
+                        <div class="mentor-detail">
+
+                            <div class="detail-item">
+                                <small>Professional Domain</small>
+                                <strong>{{ mentor.domain or "Not provided" }}</strong>
+                            </div>
+
+                            <div class="detail-item">
+                                <small>Current Company</small>
+                                <strong>{{ mentor.company or "Not provided" }}</strong>
+                            </div>
+
+                            <div class="detail-item">
+                                <small>Designation</small>
+                                <strong>{{ mentor.designation or "Not provided" }}</strong>
+                            </div>
+
+                            <div class="detail-item">
+                                <small>Experience</small>
+                                <strong>{{ mentor.experience or "Not provided" }}</strong>
+                            </div>
+
+                        </div>
+
+                        {% if mentor.linkedin %}
+                            <a class="linkedin-link"
+                               href="{{ mentor.linkedin }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                View LinkedIn Profile ↗
+                            </a>
+                        {% endif %}
+
+                        {% set ns = namespace(existing=None) %}
+
+                        {% for item in requests %}
+                            {% if item.alumni_id == mentor.id %}
+                                {% set ns.existing = item %}
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if ns.existing %}
+
+                            <div style="margin-top:18px;">
+                                <span class="status {{ ns.existing.status }}">
+                                    {{ ns.existing.status }}
+                                </span>
+                            </div>
+
+                            <p style="margin-top:10px;font-size:13px;color:#999;">
+                                You have already sent a mentorship request.
+                            </p>
+
+                        {% else %}
+
+                            <form class="mentor-form"
+                                  method="POST"
+                                  action="{{ url_for('send_mentorship', alumni_id=mentor.id) }}">
+
+                                <label><strong>Why do you need mentorship?</strong></label>
+
+                                <textarea
+                                    name="message"
+                                    placeholder="Introduce yourself and explain what guidance you need..."
+                                    required
+                                    maxlength="1000"></textarea>
+
+                                <button type="submit" class="alumni-btn">
+                                    Send Mentorship Request →
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <h3>No Alumni Available Yet</h3>
+                <p>Professional alumni profiles will appear here after registration.</p>
+            </div>
+
+        {% endif %}
+
+
+        <!-- STUDENT REQUEST HISTORY -->
+
+        <h2 class="section-heading">My Mentorship Requests</h2>
+
+        {% if requests %}
+
+            {% for item in requests %}
+
+                <div class="request-card">
+
+                    <div class="request-top">
+
+                        <div>
+                            <h3>{{ item.alumni.name }}</h3>
+                            <p class="alumni-email">{{ item.alumni.email }}</p>
+                        </div>
+
+                        <span class="status {{ item.status }}">
+                            {{ item.status }}
+                        </span>
+
+                    </div>
+
+                    <div class="request-message">
+                        <strong>Your Message:</strong>
+                        <p>{{ item.message }}</p>
+                    </div>
+
+                    {% if item.status == "accepted" %}
+
+                        <p style="color:#72d69b;margin-top:15px;">
+                            Your mentorship request has been accepted!
+                            You are now connected.
+                        </p>
+
+                    {% elif item.status == "rejected" %}
+
+                        <p style="color:#e99aa8;margin-top:15px;">
+                            This request was not accepted.
+                        </p>
+
+                    {% else %}
+
+                        <p style="color:#e7c36f;margin-top:15px;">
+                            Waiting for the alumni to respond.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                <p>You haven't sent any mentorship requests yet.</p>
+            </div>
+
+        {% endif %}
+
+
+    <!-- ALUMNI VIEW -->
+
+    {% elif role == "alumni" %}
+
+        <h2 class="section-heading">Incoming Student Requests</h2>
+
+        {% if incoming_requests %}
+
+            {% for item in incoming_requests %}
+
+                <div class="request-card">
+
+                    <div class="request-top">
+
+                        <div>
+                            <h3>{{ item.student.name }}</h3>
+                            <p class="alumni-email">{{ item.student.email }}</p>
+                        </div>
+
+                        <span class="status {{ item.status }}">
+                            {{ item.status }}
+                        </span>
+
+                    </div>
+
+                    <div class="request-message">
+                        <strong>Student's Message:</strong>
+                        <p>{{ item.message }}</p>
+                    </div>
+
+                    {% if item.status == "pending" %}
+
+                        <div class="request-actions">
+
+                            <form method="POST"
+                                  action="{{ url_for('manage_mentorship', request_id=item.id, action='accept') }}">
+
+                                <button type="submit" class="alumni-btn">
+                                    ✓ Accept Request
+                                </button>
+
+                            </form>
+
+                            <form method="POST"
+                                  action="{{ url_for('manage_mentorship', request_id=item.id, action='reject') }}">
+
+                                <button type="submit" class="alumni-btn reject">
+                                    ✕ Reject Request
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% elif item.status == "accepted" %}
+
+                        <p style="color:#72d69b;margin-top:16px;">
+                            ✓ You accepted this student's mentorship request.
+                        </p>
+
+                    {% else %}
+
+                        <p style="color:#e99aa8;margin-top:16px;">
+                            You rejected this mentorship request.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                <h3>No Student Requests Yet</h3>
+                <p>When students request mentorship, their details will appear here.</p>
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

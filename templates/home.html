@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+{% block title %}CareerMate AI | Home{% endblock %}
+{% block public_content %}
+<header class="public-nav">
+    <a class="brand" href="/">CareerMate<span>AI.</span></a>
+    <div>
+        <a href="#features">Features</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a class="btn" href="{{ url_for('register') }}">Get Started</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">✦ YOUR AI-POWERED CAREER COMPANION</div>
+    <h1>Build Your Future.<br><span>One Smart Step.</span></h1>
+    <p>Discover your potential, improve your skills, prepare for interviews and connect with experienced alumni — all in one place.</p>
+    <a class="btn" href="{{ url_for('register') }}">Start Your Journey →</a>
+    <a class="secondary-btn" href="{{ url_for('login') }}">I already have an account</a>
+</section>
+
+<section class="public-features" id="features">
+    <h2>Everything you need to grow</h2>
+    <div class="feature-grid">
+        <div class="feature-card"><h3>Resume Intelligence</h3><p>Analyze your resume and discover skill gaps.</p></div>
+        <div class="feature-card"><h3>Career Roadmap</h3><p>Explore structured learning paths.</p></div>
+        <div class="feature-card"><h3>Interview Arena</h3><p>Practice interview questions and improve answers.</p></div>
+        <div class="feature-card"><h3>Alumni Connect</h3><p>Find mentors and request guidance.</p></div>
+        <div class="feature-card"><h3>Job Match</h3><p>Compare your skills with job requirements.</p></div>
+    </div>
+</section>
+<footer>© 2026 CareerMate AI · Your future starts here.</footer>
+{% endblock %}

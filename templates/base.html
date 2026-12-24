@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CareerMate AI{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% if session.get('user_id') %}
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <a href="{{ url_for('dashboard') }}" class="brand">
+            CareerMate<span>AI.</span>
+        </a>
+
+        <p class="side-label">WORKSPACE</p>
+
+        <nav>
+
+            <a href="{{ url_for('dashboard') }}">
+                ▦ Dashboard
+            </a>
+
+            {% if session.get('user_role') == 'student' %}
+
+                <a href="{{ url_for('resume') }}">
+                    ▤ Resume Analyzer
+                </a>
+
+                <a href="{{ url_for('roadmap') }}">
+                    ⌁ Career Roadmap
+                </a>
+
+                <a href="{{ url_for('career_twin') }}">
+                    ◈ AI Career Twin
+                </a>
+
+                <a href="{{ url_for('interview') }}">
+                    ◉ Interview Arena
+                </a>
+
+                <a href="{{ url_for('alumni') }}">
+                    ♧ Alumni Connect
+                </a>
+
+                <a href="{{ url_for('jobs') }}">
+                    ⌕ Job Match
+                </a>
+
+            {% elif session.get('user_role') == 'alumni' %}
+
+                <a href="{{ url_for('alumni') }}">
+                    ♧ Student Requests
+                </a>
+
+                <a href="{{ url_for('alumni') }}">
+                    ◈ My Connections
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('profile') }}">
+                ⚙ My Profile
+            </a>
+
+            <form action="{{ url_for('logout') }}" method="POST">
+                <button class="logout-link" type="submit">
+                    ↪ Logout
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <span>Career Development Workspace</span>
+
+            <span class="user-chip">
+                {{ session.get('user_name') }}
+                ·
+                {{ session.get('user_role')|title }}
+            </span>
+
+        </header>
+
+        <section class="page-content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+{% else %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block public_content %}{% endblock %}
+
+{% endif %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

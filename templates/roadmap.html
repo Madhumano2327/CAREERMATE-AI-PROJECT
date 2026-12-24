@@ -1,0 +1,25 @@
+
+{% extends "base.html" %}
+{% block title %}Career Roadmap{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">YOUR PERSONAL GROWTH PLAN</p><h1>Career Roadmap</h1><p>Choose your target career to explore a learning path.</p></div>
+<div class="panel">
+    <form method="POST">
+        <label>Select career</label>
+        <select name="career">
+            {% for career in roadmaps.keys() %}
+            <option value="{{ career }}" {% if selected == career %}selected{% endif %}>{{ career }}</option>
+            {% endfor %}
+        </select>
+        <button class="btn" type="submit">Show Roadmap →</button>
+    </form>
+</div>
+<div class="panel">
+    <h2>{{ selected }} Learning Path</h2>
+    <div class="timeline">
+        {% for step in roadmaps[selected] %}
+        <div class="timeline-item"><span>{{ loop.index }}</span><div><h3>{{ step }}</h3><p>Learn, practice and build a small project.</p></div></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

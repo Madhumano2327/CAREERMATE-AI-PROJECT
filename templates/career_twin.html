@@ -1,0 +1,499 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Career Twin{% endblock %}
+
+{% block content %}
+
+<style>
+.twin-page {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px 0 50px;
+    color: var(--text, #f5f5f5);
+}
+
+.twin-hero {
+    padding: 32px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #17152c, #302052, #19172b);
+    border: 1px solid rgba(160,130,240,.25);
+    margin-bottom: 30px;
+}
+
+.twin-eyebrow {
+    color: #b99aff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.twin-hero h1 {
+    font-size: clamp(27px, 4vw, 40px);
+    margin: 12px 0;
+}
+
+.twin-hero p {
+    color: #c7c2d8;
+    line-height: 1.7;
+    max-width: 700px;
+}
+
+.twin-heading {
+    margin: 32px 0 17px;
+}
+
+.twin-heading h2 {
+    font-size: 23px;
+    margin: 7px 0;
+}
+
+.twin-heading p {
+    color: var(--muted, #a5a9b8);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.twin-card {
+    background: var(--card-bg, #171923);
+    border: 1px solid var(--border, #343746);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.twin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 20px;
+}
+
+.twin-card h3 {
+    font-size: 19px;
+    margin: 0 0 10px;
+}
+
+.twin-muted {
+    color: var(--muted, #a5a9b8);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.twin-form label {
+    display: block;
+    margin: 17px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.twin-form input,
+.twin-form textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid var(--border, #454858);
+    background: var(--input-bg, #10121b);
+    color: var(--text, #fff);
+    font: inherit;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.twin-form input:focus,
+.twin-form textarea:focus {
+    border-color: #9974e8;
+}
+
+.twin-form textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.twin-btn {
+    display: inline-block;
+    padding: 13px 21px;
+    border: none;
+    border-radius: 9px;
+    background: #8055d9;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .2s;
+}
+
+.twin-btn:hover {
+    background: #956ee8;
+    transform: translateY(-2px);
+}
+
+.twin-score-area {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.twin-score {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #a17bf0 {{ latest.readiness_score if latest else 0 }}%,
+        #343044 0
+    );
+    display: grid;
+    place-items: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.twin-score::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    background: #171923;
+    border-radius: 50%;
+}
+
+.twin-score strong {
+    position: relative;
+    font-size: 28px;
+}
+
+.twin-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(145,105,220,.16);
+    color: #c6aaff;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.twin-report {
+    border-left: 3px solid #9068dc;
+    padding-left: 18px;
+    margin-top: 15px;
+}
+
+.twin-output {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.9;
+    font-size: 14px;
+    color: var(--text, #eeeeee);
+}
+
+.twin-empty {
+    padding: 25px;
+    text-align: center;
+    border: 1px dashed var(--border, #454858);
+    border-radius: 12px;
+    color: var(--muted, #a5a9b8);
+    line-height: 1.7;
+}
+
+.twin-history-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border, #343746);
+}
+
+.twin-history-item:last-child {
+    border-bottom: none;
+}
+
+.twin-history-item strong {
+    font-size: 16px;
+}
+
+.twin-history-meta {
+    color: var(--muted, #a5a9b8);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+@media(max-width: 750px) {
+    .twin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .twin-hero {
+        padding: 23px;
+    }
+
+    .twin-card {
+        padding: 19px;
+    }
+}
+</style>
+
+<div class="twin-page">
+
+    <!-- HERO -->
+    <section class="twin-hero">
+        <p class="twin-eyebrow">CAREERMATE AI · SIGNATURE FEATURE</p>
+
+        <h1>Your AI Career Twin</h1>
+
+        <p>
+            Your personal AI career intelligence system.
+            Discover your strengths, identify skill gaps,
+            measure your career readiness and explore your
+            future through AI-powered guidance.
+        </p>
+    </section>
+
+
+    <!-- CAREER PROFILE -->
+    <div class="twin-heading">
+        <p class="twin-eyebrow">01 · YOUR PROFILE</p>
+        <h2>Build Your Career Twin</h2>
+        <p>Provide your current skills and career goals to create your personalized AI profile.</p>
+    </div>
+
+    <section class="twin-card">
+
+        <form method="POST" class="twin-form">
+
+            <input type="hidden" name="action" value="analyze">
+
+            <div class="twin-grid">
+
+                <div>
+                    <label>Current Technical Skills</label>
+                    <textarea
+                        name="skills"
+                        placeholder="Example: Java, HTML, CSS, JavaScript, Python basics, SQL..."
+                        required>{{ latest.skills if latest else '' }}</textarea>
+                </div>
+
+                <div>
+                    <label>Your Interests</label>
+                    <textarea
+                        name="interests"
+                        placeholder="Example: Artificial Intelligence, Web Development, Data Science..."
+                        required>{{ latest.interests if latest else '' }}</textarea>
+                </div>
+
+                <div>
+                    <label>Target Career Role</label>
+                    <input
+                        type="text"
+                        name="target_role"
+                        placeholder="Example: AI Engineer"
+                        value="{{ latest.target_role if latest else '' }}"
+                        required>
+                </div>
+
+                <div>
+                    <label>Learning Hours Per Week</label>
+                    <input
+                        type="number"
+                        name="weekly_hours"
+                        min="1"
+                        max="60"
+                        value="{{ latest.weekly_hours if latest else 5 }}"
+                        required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="twin-btn">
+                Generate My Career Twin →
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- READINESS -->
+    <div class="twin-heading">
+        <p class="twin-eyebrow">02 · READINESS</p>
+        <h2>Your Career Readiness</h2>
+        <p>See your AI-estimated preparation level for your selected career.</p>
+    </div>
+
+    <section class="twin-card">
+
+        {% if latest %}
+
+            <div class="twin-score-area">
+
+                <div class="twin-score">
+                    <strong>{{ latest.readiness_score }}%</strong>
+                </div>
+
+                <div>
+                    <h3>{{ latest.target_role }}</h3>
+
+                    <p class="twin-muted">
+                        Your current AI career readiness estimate.
+                    </p>
+
+                    <span class="twin-tag">
+                        {{ latest.weekly_hours }} learning hours per week
+                    </span>
+                </div>
+
+            </div>
+
+            <p class="twin-muted" style="margin-top:22px;">
+                This is an AI-generated guidance score based on your
+                submitted profile. It does not guarantee employment
+                or job selection.
+            </p>
+
+        {% else %}
+
+            <div class="twin-empty">
+                <h3>No Career Twin Created Yet</h3>
+                <p>Complete your profile above to generate your readiness score.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- AI ANALYSIS -->
+    {% if result %}
+
+        <div class="twin-heading">
+            <p class="twin-eyebrow">03 · AI INTELLIGENCE</p>
+            <h2>Your Career Intelligence Report</h2>
+            <p>Personalized insights generated from your career profile.</p>
+        </div>
+
+        <section class="twin-card">
+            <div class="twin-report">
+                <div class="twin-output">{{ result }}</div>
+            </div>
+        </section>
+
+    {% endif %}
+
+
+    <!-- WHAT IF SIMULATOR -->
+    <div class="twin-heading">
+        <p class="twin-eyebrow">04 · FUTURE SIMULATION</p>
+        <h2>What-If Career Simulator</h2>
+        <p>Explore possible career decisions and understand what you need to prepare.</p>
+    </div>
+
+    <section class="twin-card">
+
+        <h3>Explore Different Career Possibilities</h3>
+
+        <p class="twin-muted">
+            Ask your AI Career Twin questions about learning new
+            technologies, changing career paths or preparing for
+            a particular job role.
+        </p>
+
+        {% if latest %}
+
+            <form method="POST" class="twin-form">
+
+                <input type="hidden" name="action" value="simulate">
+
+                <input
+                    type="hidden"
+                    name="twin_id"
+                    value="{{ latest.id }}">
+
+                <label>What career scenario do you want to explore?</label>
+
+                <textarea
+                    name="scenario"
+                    placeholder="Example: What if I learn Machine Learning for the next 3 months? Can I target an AI Engineer fresher role?"
+                    required></textarea>
+
+                <button type="submit" class="twin-btn">
+                    Simulate My Career Future →
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <div class="twin-empty">
+                Generate your Career Twin profile first to unlock the simulator.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- SIMULATION RESULT -->
+    {% if simulation_result %}
+
+        <div class="twin-heading">
+            <p class="twin-eyebrow">05 · SIMULATION REPORT</p>
+            <h2>Your Career Simulation Result</h2>
+            <p>AI-generated outcome and recommendations for your scenario.</p>
+        </div>
+
+        <section class="twin-card">
+
+            <div class="twin-report">
+                <div class="twin-output">{{ simulation_result }}</div>
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- HISTORY -->
+    <div class="twin-heading">
+        <p class="twin-eyebrow">06 · YOUR PROGRESS</p>
+        <h2>Previous Career Reports</h2>
+        <p>Review your previously generated Career Twin profiles.</p>
+    </div>
+
+    <section class="twin-card">
+
+        {% if history %}
+
+            {% for item in history %}
+
+                <div class="twin-history-item">
+
+                    <strong>{{ item.target_role }}</strong>
+
+                    <div class="twin-history-meta">
+                        Readiness: {{ item.readiness_score }}%
+                        ·
+                        {{ item.created_at.strftime('%d %b %Y') if item.created_at else 'Recent' }}
+                    </div>
+
+                    <span class="twin-tag">
+                        {{ item.weekly_hours }} hours / week
+                    </span>
+
+                    {% if item.simulation %}
+                        <span class="twin-tag">Simulation completed</span>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="twin-empty">
+                Your previous Career Twin reports will appear here.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

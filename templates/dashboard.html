@@ -1,0 +1,690 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CareerMate AI{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <!-- ================= STUDENT DASHBOARD ================= -->
+
+    {% if user.role == "student" %}
+
+    <section class="welcome dashboard-welcome">
+        <div class="welcome-content">
+            <p class="eyebrow">YOUR PERSONAL CAREER COMMAND CENTER</p>
+            <h1>Welcome back, {{ user.name }} 👋</h1>
+            <p>Your career journey continues here. Keep learning, practicing and growing!</p>
+
+            <div class="welcome-actions">
+                <a href="{{ url_for('resume') }}" class="btn btn-primary">
+                    Analyze Resume →
+                </a>
+                <a href="{{ url_for('interview') }}" class="dashboard-secondary-btn">
+                    Practice Interview
+                </a>
+            </div>
+        </div>
+
+        <div class="welcome-decoration">
+            <div class="welcome-orbit"><span>🚀</span></div>
+            <p>Build Your Future</p>
+        </div>
+    </section>
+
+    <div class="dashboard-meta">
+        <span class="role-pill">Student Account</span>
+        <span class="meta-text">CareerMate AI Workspace</span>
+    </div>
+
+    <!-- STUDENT STATISTICS -->
+
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <p class="eyebrow">YOUR ACTIVITY</p>
+                <h2>Career Overview</h2>
+            </div>
+            <span class="live-label">
+                <span class="live-dot"></span> Your Progress
+            </span>
+        </div>
+
+        <div class="stats-grid upgraded-stats">
+
+            <div class="stat-card upgraded-stat">
+                <div class="stat-top">
+                    <span class="stat-icon">📄</span>
+                    <span class="stat-label">RESUME</span>
+                </div>
+                <h2>{{ resume_count }}</h2>
+                <p>Resume Analyses</p>
+                <a href="{{ url_for('resume') }}">Analyze your resume →</a>
+            </div>
+
+            <div class="stat-card upgraded-stat">
+                <div class="stat-top">
+                    <span class="stat-icon">🎯</span>
+                    <span class="stat-label">INTERVIEW</span>
+                </div>
+                <h2>{{ interview_count }}</h2>
+                <p>Interview Practices</p>
+                <a href="{{ url_for('interview') }}">Practice now →</a>
+            </div>
+
+            <div class="stat-card upgraded-stat">
+                <div class="stat-top">
+                    <span class="stat-icon">👤</span>
+                    <span class="stat-label">ACCOUNT</span>
+                </div>
+                <h2 class="account-stat">Student</h2>
+                <p>Account Type</p>
+                <a href="{{ url_for('profile') }}">View profile →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STUDENT FEATURES -->
+
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <p class="eyebrow">TOOLS FOR YOUR SUCCESS</p>
+                <h2>Explore CareerMate AI</h2>
+                <p class="section-description">
+                    Everything you need to prepare for your professional journey.
+                </p>
+            </div>
+        </div>
+
+        <div class="feature-grid upgraded-feature-grid">
+
+            <a class="feature-card upgraded-feature" href="{{ url_for('resume') }}">
+                <div class="feature-icon">📄</div>
+                <span class="feature-category">AI POWERED</span>
+                <h3>Resume Intelligence</h3>
+                <p>Analyze your resume, identify strengths and discover improvement areas.</p>
+                <span class="feature-link">Analyze Resume →</span>
+            </a>
+
+            <a class="feature-card upgraded-feature" href="{{ url_for('roadmap') }}">
+                <div class="feature-icon">🧭</div>
+                <span class="feature-category">CAREER PLANNING</span>
+                <h3>Career Roadmap</h3>
+                <p>Explore career paths and follow structured learning roadmaps.</p>
+                <span class="feature-link">Explore Roadmap →</span>
+            </a>
+
+            <a class="feature-card upgraded-feature" href="{{ url_for('interview') }}">
+                <div class="feature-icon">🎯</div>
+                <span class="feature-category">SMART PRACTICE</span>
+                <h3>AI Interview Arena</h3>
+                <p>Practice interview questions and receive AI-powered feedback.</p>
+                <span class="feature-link">Start Practicing →</span>
+            </a>
+
+            <a class="feature-card upgraded-feature" href="{{ url_for('alumni') }}">
+                <div class="feature-icon">🤝</div>
+                <span class="feature-category">NETWORKING</span>
+                <h3>Alumni Connect</h3>
+                <p>Connect with experienced alumni and seek career mentorship.</p>
+                <span class="feature-link">Find Mentors →</span>
+            </a>
+
+            <a class="feature-card upgraded-feature" href="{{ url_for('jobs') }}">
+                <div class="feature-icon">💼</div>
+                <span class="feature-category">JOB READINESS</span>
+                <h3>Job Match Predictor</h3>
+                <p>Compare your skills with job requirements and identify skill gaps.</p>
+                <span class="feature-link">Check Job Match →</span>
+            </a>
+
+            <a class="feature-card upgraded-feature" href="{{ url_for('profile') }}">
+                <div class="feature-icon">👤</div>
+                <span class="feature-category">PERSONAL SPACE</span>
+                <h3>My Profile</h3>
+                <p>View your account details and manage your personal information.</p>
+                <span class="feature-link">View Profile →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="dashboard-motivation">
+        <div class="motivation-icon">✨</div>
+        <div>
+            <p class="eyebrow">A LITTLE REMINDER</p>
+            <h2>Your future is created by what you do today.</h2>
+            <p>Every skill you learn and every interview you practice brings you one step closer to your dream career.</p>
+        </div>
+    </section>
+
+
+    <!-- ================= ALUMNI DASHBOARD ================= -->
+
+    {% elif user.role == "alumni" %}
+
+    <section class="welcome dashboard-welcome alumni-welcome">
+        <div class="welcome-content">
+            <p class="eyebrow">WELCOME TO YOUR ALUMNI WORKSPACE</p>
+            <h1>Welcome back, {{ user.name }} 👋</h1>
+            <p>
+                Share your professional experience, guide students
+                and help them move towards successful careers.
+            </p>
+
+            <div class="welcome-actions">
+                <a href="{{ url_for('alumni') }}" class="btn btn-primary">
+                    Manage Requests →
+                </a>
+                <a href="{{ url_for('profile') }}" class="dashboard-secondary-btn">
+                    My Professional Profile
+                </a>
+            </div>
+        </div>
+
+        <div class="welcome-decoration">
+            <div class="welcome-orbit"><span>🤝</span></div>
+            <p>Inspire. Guide. Connect.</p>
+        </div>
+    </section>
+
+    <div class="dashboard-meta">
+        <span class="role-pill">Alumni Account</span>
+        <span class="meta-text">Professional Workspace</span>
+    </div>
+
+    <!-- ALUMNI STATISTICS -->
+
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <p class="eyebrow">YOUR MENTORSHIP ACTIVITY</p>
+                <h2>Connection Overview</h2>
+            </div>
+            <span class="live-label">
+                <span class="live-dot"></span> Alumni Activity
+            </span>
+        </div>
+
+        <div class="stats-grid upgraded-stats">
+
+            <div class="stat-card upgraded-stat">
+                <div class="stat-top">
+                    <span class="stat-icon">📩</span>
+                    <span class="stat-label">REQUESTS</span>
+                </div>
+                <h2>{{ pending_count }}</h2>
+                <p>Pending Requests</p>
+                <a href="{{ url_for('alumni') }}">Review requests →</a>
+            </div>
+
+            <div class="stat-card upgraded-stat">
+                <div class="stat-top">
+                    <span class="stat-icon">🤝</span>
+                    <span class="stat-label">CONNECTIONS</span>
+                </div>
+                <h2>{{ accepted_count }}</h2>
+                <p>Accepted Student Connections</p>
+                <a href="{{ url_for('alumni') }}">View connections →</a>
+            </div>
+
+            <div class="stat-card upgraded-stat">
+                <div class="stat-top">
+                    <span class="stat-icon">👤</span>
+                    <span class="stat-label">ACCOUNT</span>
+                </div>
+                <h2 class="account-stat">Alumni</h2>
+                <p>Professional Account</p>
+                <a href="{{ url_for('profile') }}">View profile →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROFESSIONAL DETAILS -->
+
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <p class="eyebrow">YOUR PROFESSIONAL BACKGROUND</p>
+                <h2>Professional Information</h2>
+            </div>
+        </div>
+
+        <div class="professional-info-grid">
+
+            <div class="professional-info-card">
+                <span>💻</span>
+                <div>
+                    <small>DOMAIN</small>
+                    <h3>{{ user.domain or "Not provided" }}</h3>
+                </div>
+            </div>
+
+            <div class="professional-info-card">
+                <span>🏢</span>
+                <div>
+                    <small>COMPANY</small>
+                    <h3>{{ user.company or "Not provided" }}</h3>
+                </div>
+            </div>
+
+            <div class="professional-info-card">
+                <span>💼</span>
+                <div>
+                    <small>DESIGNATION</small>
+                    <h3>{{ user.designation or "Not provided" }}</h3>
+                </div>
+            </div>
+
+            <div class="professional-info-card">
+                <span>⭐</span>
+                <div>
+                    <small>EXPERIENCE</small>
+                    <h3>{{ user.experience or "Not provided" }}</h3>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ALUMNI FEATURES -->
+
+    <section class="dashboard-section">
+        <div class="dashboard-section-heading">
+            <div>
+                <p class="eyebrow">YOUR ALUMNI TOOLS</p>
+                <h2>Explore Your Workspace</h2>
+                <p class="section-description">
+                    Manage student requests and maintain your professional profile.
+                </p>
+            </div>
+        </div>
+
+        <div class="feature-grid upgraded-feature-grid">
+
+            <a class="feature-card upgraded-feature" href="{{ url_for('alumni') }}">
+                <div class="feature-icon">📩</div>
+                <span class="feature-category">MENTORSHIP</span>
+                <h3>Student Requests</h3>
+                <p>View incoming mentorship requests and read messages from students.</p>
+                <span class="feature-link">Manage Requests →</span>
+            </a>
+
+            <a class="feature-card upgraded-feature" href="{{ url_for('alumni') }}">
+                <div class="feature-icon">🤝</div>
+                <span class="feature-category">NETWORKING</span>
+                <h3>My Connections</h3>
+                <p>Review your accepted mentorship connections with students.</p>
+                <span class="feature-link">View Connections →</span>
+            </a>
+
+            <a class="feature-card upgraded-feature" href="{{ url_for('profile') }}">
+                <div class="feature-icon">👤</div>
+                <span class="feature-category">PROFESSIONAL SPACE</span>
+                <h3>Professional Profile</h3>
+                <p>View your account and professional information.</p>
+                <span class="feature-link">View Profile →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="dashboard-motivation">
+        <div class="motivation-icon">🌟</div>
+        <div>
+            <p class="eyebrow">MAKE A DIFFERENCE</p>
+            <h2>Your experience can become someone's inspiration.</h2>
+            <p>One suggestion, one conversation and one connection can make a big difference in a student's career journey.</p>
+        </div>
+    </section>
+
+    {% endif %}
+
+</div>
+
+
+<style>
+.dashboard-page {
+    padding-bottom: 35px;
+}
+
+.dashboard-welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 38px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: linear-gradient(120deg, rgba(99,102,241,.17), rgba(168,85,247,.10));
+    border: 1px solid rgba(139,92,246,.25);
+}
+
+.welcome-content {
+    max-width: 650px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    margin: 12px 0;
+}
+
+.welcome-content > p:not(.eyebrow) {
+    opacity: .75;
+    line-height: 1.7;
+}
+
+.welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.dashboard-secondary-btn {
+    display: inline-block;
+    padding: 11px 18px;
+    border: 1px solid rgba(139,92,246,.4);
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: .2s;
+}
+
+.dashboard-secondary-btn:hover {
+    background: rgba(139,92,246,.13);
+}
+
+.welcome-decoration {
+    text-align: center;
+    flex-shrink: 0;
+    padding: 10px 25px;
+}
+
+.welcome-orbit {
+    width: 115px;
+    height: 115px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(139,92,246,.15);
+    border: 1px solid rgba(139,92,246,.3);
+    box-shadow: 0 0 45px rgba(139,92,246,.15);
+}
+
+.welcome-orbit span {
+    font-size: 48px;
+}
+
+.welcome-decoration p {
+    margin-top: 12px;
+    font-size: 13px;
+    opacity: .7;
+}
+
+.dashboard-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 18px 0 35px;
+}
+
+.meta-text {
+    font-size: 12px;
+    opacity: .6;
+}
+
+.dashboard-section {
+    margin-bottom: 42px;
+}
+
+.dashboard-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-section-heading h2 {
+    font-size: 25px;
+    margin: 5px 0;
+}
+
+.section-description {
+    opacity: .65;
+    font-size: 14px;
+    margin-top: 7px;
+}
+
+.live-label {
+    font-size: 12px;
+    opacity: .7;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+}
+
+.upgraded-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.upgraded-stat {
+    padding: 23px;
+    border: 1px solid rgba(128,128,128,.18);
+    border-radius: 16px;
+    transition: transform .2s, border-color .2s;
+}
+
+.upgraded-stat:hover {
+    transform: translateY(-4px);
+    border-color: rgba(139,92,246,.5);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    font-size: 25px;
+}
+
+.stat-label,
+.feature-category {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    opacity: .6;
+    font-weight: 700;
+}
+
+.upgraded-stat h2 {
+    font-size: 35px;
+    margin: 18px 0 2px;
+}
+
+.upgraded-stat .account-stat {
+    font-size: 25px;
+}
+
+.upgraded-stat p {
+    font-size: 13px;
+    opacity: .7;
+}
+
+.upgraded-stat > a {
+    display: inline-block;
+    margin-top: 18px;
+    text-decoration: none;
+    font-size: 12px;
+    color: #a78bfa;
+}
+
+.upgraded-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.upgraded-feature {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid rgba(128,128,128,.18);
+    border-radius: 16px;
+    text-decoration: none;
+    color: inherit;
+    transition: .25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.upgraded-feature:hover {
+    transform: translateY(-5px);
+    border-color: rgba(139,92,246,.55);
+    box-shadow: 0 12px 30px rgba(139,92,246,.08);
+}
+
+.upgraded-feature .feature-icon {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.upgraded-feature .feature-category {
+    margin-bottom: 10px;
+}
+
+.upgraded-feature h3 {
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.upgraded-feature p {
+    font-size: 13px;
+    opacity: .68;
+    line-height: 1.7;
+    flex-grow: 1;
+}
+
+.feature-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    color: #a78bfa;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.professional-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.professional-info-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid rgba(128,128,128,.18);
+    border-radius: 15px;
+    transition: .2s;
+}
+
+.professional-info-card:hover {
+    border-color: rgba(139,92,246,.5);
+    transform: translateY(-3px);
+}
+
+.professional-info-card > span {
+    font-size: 28px;
+}
+
+.professional-info-card small {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    opacity: .6;
+    font-weight: 700;
+}
+
+.professional-info-card h3 {
+    font-size: 16px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-motivation {
+    padding: 25px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    border-radius: 16px;
+    background: rgba(139,92,246,.09);
+    border: 1px solid rgba(139,92,246,.2);
+}
+
+.motivation-icon {
+    font-size: 30px;
+}
+
+.dashboard-motivation h2 {
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.dashboard-motivation p:last-child {
+    font-size: 13px;
+    opacity: .7;
+    line-height: 1.7;
+}
+
+@media(max-width: 850px) {
+    .upgraded-feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .dashboard-welcome {
+        padding: 25px;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+
+    .upgraded-stats,
+    .upgraded-feature-grid,
+    .professional-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-meta {
+        gap: 10px;
+    }
+
+    .dashboard-section-heading {
+        align-items: flex-start;
+    }
+
+    .live-label {
+        display: none;
+    }
+}
+</style>
+
+{% endblock %}

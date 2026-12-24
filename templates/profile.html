@@ -1,0 +1,253 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<style>
+.profile-page {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.profile-heading {
+    margin-bottom: 30px;
+}
+
+.profile-heading .eyebrow {
+    color: #9b8cff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.profile-heading h1 {
+    font-size: 34px;
+    margin: 8px 0;
+}
+
+.profile-heading p {
+    color: #999;
+}
+
+.profile-card {
+    background: linear-gradient(135deg, #171725, #11111b);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 22px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.profile-banner {
+    height: 150px;
+    background: linear-gradient(120deg, #5142a8, #17172d, #242044);
+    position: relative;
+}
+
+.profile-content {
+    padding: 0 35px 35px;
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a18aff, #5942c5);
+    border: 5px solid #171725;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 42px;
+    font-weight: 800;
+    margin: -53px auto 15px;
+    position: relative;
+}
+
+.profile-content h2 {
+    font-size: 27px;
+    margin: 5px 0;
+}
+
+.profile-email {
+    color: #aaa;
+    margin: 8px 0 15px;
+}
+
+.role-pill {
+    display: inline-block;
+    background: rgba(139, 115, 255, 0.15);
+    color: #b5a4ff;
+    border: 1px solid rgba(139, 115, 255, 0.3);
+    padding: 7px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.member-label {
+    color: #777;
+    font-size: 13px;
+    margin-top: 17px;
+}
+
+.details-card {
+    background: #171725;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.details-card h3 {
+    font-size: 19px;
+    margin: 0 0 22px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.detail-item {
+    background: rgba(255,255,255,0.035);
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.detail-item small {
+    display: block;
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.detail-item strong {
+    color: #eee;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.profile-footer {
+    background: rgba(139, 115, 255, 0.07);
+    border: 1px solid rgba(139, 115, 255, 0.15);
+    padding: 22px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-footer .icon {
+    font-size: 28px;
+}
+
+.profile-footer h4 {
+    margin: 0 0 5px;
+}
+
+.profile-footer p {
+    margin: 0;
+    color: #999;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-content {
+        padding: 0 18px 28px;
+    }
+
+    .details-card {
+        padding: 20px;
+    }
+
+    .profile-heading h1 {
+        font-size: 27px;
+    }
+}
+</style>
+
+<div class="profile-page">
+
+    <div class="profile-heading">
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h1>My Profile</h1>
+        <p>Manage and view your CareerMate AI account information.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-banner"></div>
+
+        <div class="profile-content">
+
+            <div class="profile-avatar">
+                {{ user.name[0]|upper if user.name else 'U' }}
+            </div>
+
+            <h2>{{ user.name }}</h2>
+
+            <p class="profile-email">{{ user.email }}</p>
+
+            <span class="role-pill">
+                {{ user.role|title }}
+            </span>
+
+            <p class="member-label">
+                ✨ CareerMate AI Member
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="details-card">
+
+        <h3>👤 Account Information</h3>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <small>FULL NAME</small>
+                <strong>{{ user.name }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>EMAIL ADDRESS</small>
+                <strong>{{ user.email }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>ACCOUNT TYPE</small>
+                <strong>{{ user.role|title }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <small>ACCOUNT STATUS</small>
+                <strong style="color:#65d69a;">● Active</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="profile-footer">
+        <div class="icon">🚀</div>
+        <div>
+            <h4>Your Career Journey Starts Here!</h4>
+            <p>Keep learning, improving your skills and preparing for your dream career.</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
