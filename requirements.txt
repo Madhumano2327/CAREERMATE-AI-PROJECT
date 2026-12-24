@@ -1,5 +1,7 @@
+
 Flask
 Flask-SQLAlchemy
 python-dotenv
 PyMuPDF
 google-genai
+gunicorn
